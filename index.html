@@ -4,77 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PloBoo</title>
-<meta name="description" content="Silent animated shorts about Plo — tiny cozy stories, no words needed.">
+<meta name="description" content="Tiny silent cartoons about Plo — a small round creature having a slightly too eventful day.">
 <style>
   :root{
-    --bg:#fdf6ec; --ink:#2f2a26; --muted:#7a6f66;
-    --card:#ffffff; --line:#eadfd0; --accent:#e8743b;
+    --bg:#fdf3e3; --bg2:#f7e6cf; --ink:#33291f;
+    --muted:#8a7a68; --card:#fffaf2; --line:#eddcc4; --accent:#e8743b; --accent2:#4aa3a0;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#1b1815; --ink:#f3ece3; --muted:#a79b8f;
-      --card:#262120; --line:#3a322c; --accent:#ff9a5c;
+      --bg:#191512; --bg2:#221c17; --ink:#f6ece0; --muted:#a99a88;
+      --card:#262019; --line:#3a2f25; --accent:#ff9a5c; --accent2:#5fc0bc;
     }
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 15% -10%, var(--bg2), transparent 60%),
+      radial-gradient(700px 420px at 95% 0%, var(--bg2), transparent 55%),
+      var(--bg);
     font:17px/1.6 ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
-    display:flex; flex-direction:column; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{width:100%; max-width:640px; margin:0 auto; padding:56px 16px 32px; flex:1}
-  .logo{font-size:56px; line-height:1; margin:0 0 4px}
-  h1{font-size:40px; margin:0 0 8px; letter-spacing:-.02em}
-  .tag{color:var(--muted); margin:0 0 32px; font-size:19px}
-  .card{
-    background:var(--card); border:1px solid var(--line);
-    border-radius:18px; padding:20px 22px; margin:0 0 16px;
+  .wrap{max-width:900px; margin:0 auto; padding:64px 16px 48px}
+
+  header{text-align:center; margin:0 0 44px}
+  .blob{
+    width:104px; height:104px; margin:0 auto 18px; border-radius:50%;
+    background:radial-gradient(circle at 36% 32%, #fffdf6, #f0e4c8 70%, #e3d3b2);
+    box-shadow:0 14px 28px rgba(0,0,0,.14), inset 0 -6px 14px rgba(0,0,0,.06);
+    position:relative; animation:bob 4s ease-in-out infinite;
   }
-  .card h2{font-size:17px; margin:0 0 6px; letter-spacing:.02em; text-transform:uppercase; color:var(--muted)}
-  .card p{margin:0}
-  .links{display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 0}
+  .blob::before, .blob::after{
+    content:""; position:absolute; top:42px; width:15px; height:21px;
+    border-radius:50%; background:#2d2a44;
+  }
+  .blob::before{left:28px} .blob::after{right:28px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @media (prefers-reduced-motion: reduce){ .blob{animation:none} }
+
+  h1{font-size:clamp(42px,9vw,68px); margin:0 0 10px; letter-spacing:-.03em; line-height:1}
+  .tag{color:var(--muted); font-size:clamp(17px,2.6vw,21px); margin:0 auto; max-width:30ch}
+
+  .facts{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:28px 0 0;
+  }
+  .facts span{
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    padding:7px 16px; font-size:15px; color:var(--muted);
+  }
+
+  .shelf{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:48px 0 0;
+  }
+  .shelf figure{margin:0}
+  .shelf img{
+    display:block; width:100%; aspect-ratio:9/16; object-fit:cover;
+    border-radius:18px; border:1px solid var(--line);
+    box-shadow:0 12px 26px rgba(0,0,0,.13);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .shelf figure:nth-child(odd) img{transform:rotate(-1.4deg)}
+  .shelf figure:nth-child(even) img{transform:rotate(1.4deg)}
+  .shelf img:hover{transform:translateY(-8px) rotate(0); box-shadow:0 20px 36px rgba(0,0,0,.2)}
+  @media (max-width:640px){
+    .shelf{grid-template-columns:repeat(2,1fr); gap:12px}
+  }
+
+  .links{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:48px 0 0}
   .links a{
-    display:inline-block; text-decoration:none; color:var(--ink);
-    background:var(--card); border:1px solid var(--line);
-    border-radius:999px; padding:10px 18px; font-weight:600;
+    text-decoration:none; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); border-radius:999px;
+    padding:13px 24px; font-weight:650; font-size:16px;
+    transition:transform .18s ease, border-color .18s ease, color .18s ease;
   }
-  .links a:hover{border-color:var(--accent); color:var(--accent)}
-  .links a.main{background:var(--accent); border-color:var(--accent); color:#fff}
-  .links a.main:hover{color:#fff; opacity:.9}
-  footer{
-    border-top:1px solid var(--line); padding:20px 16px;
-    text-align:center; color:var(--muted); font-size:14px;
-  }
-  footer a{color:var(--muted)}
+  .links a:hover{transform:translateY(-3px); border-color:var(--accent); color:var(--accent)}
+  .links a.main{background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 10px 22px rgba(232,116,59,.3)}
+  .links a.main:hover{color:#fff}
+  .links a.tip:hover{border-color:var(--accent2); color:var(--accent2)}
+
+  footer{margin:64px 0 0; text-align:center; color:var(--muted); font-size:14px}
 </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="logo">🐾</div>
-    <h1>PloBoo</h1>
-    <p class="tag">Tiny silent cartoons about Plo — a small creature having a slightly too eventful day.</p>
+    <header>
+      <div class="blob" aria-hidden="true"></div>
+      <h1>PloBoo</h1>
+      <p class="tag">Tiny silent cartoons about Plo, a small round creature having a slightly too eventful day.</p>
+      <div class="facts">
+        <span>no words</span>
+        <span>ten seconds</span>
+        <span>new ones all week</span>
+      </div>
+    </header>
 
-    <div class="card">
-      <h2>No words</h2>
-      <p>Nobody speaks. Things just happen, usually not the way Plo planned.</p>
-    </div>
-    <div class="card">
-      <h2>Short</h2>
-      <p>Ten seconds, one little disaster, one small happy ending.</p>
-    </div>
-    <div class="card">
-      <h2>New ones often</h2>
-      <p>Fresh shorts land on the channel all week long.</p>
-    </div>
+    <section class="shelf">
+      <figure><img src="img/kitchen_736_cake_teleport.jpg" alt="Plo in a kitchen, looking suspicious next to a cake box" loading="lazy"></figure>
+      <figure><img src="img/laundromat_086_foam.jpg" alt="Plo hidden inside a giant ball of laundry foam" loading="lazy"></figure>
+      <figure><img src="img/office_734_reply_all.jpg" alt="Plo peeking over a desk at an office screen full of red marks" loading="lazy"></figure>
+      <figure><img src="img/snow_yard_650_goat_ate_papers.jpg" alt="Plo in a snowy yard meeting a goat that is eating papers" loading="lazy"></figure>
+    </section>
 
     <nav class="links">
       <a class="main" href="https://www.youtube.com/channel/UCRwvWJmiRhn2_qBL_RL-enA">Watch on YouTube</a>
       <a href="https://www.instagram.com/plobootoons/">Instagram</a>
-      <a href="https://ko-fi.com/qqq0315">Buy Plo a snack</a>
+      <a class="tip" href="https://ko-fi.com/qqq0315">Buy Plo a snack</a>
     </nav>
+
+    <footer>Plo says nothing, as usual.</footer>
   </main>
-  <footer>
-    <a href="privacy.html">Privacy policy</a>
-  </footer>
 </body>
 </html>
